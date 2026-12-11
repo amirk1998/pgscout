@@ -1,0 +1,31 @@
+-- =============================================================================
+-- run_all.psql - run the whole inspection set against ONE database (psql only)
+--
+--   psql -d your_database -f run_all.psql
+--   psql -d your_database -f run_all.psql -o report.txt        (save to a file)
+--
+-- \ir = "include relative": paths are resolved relative to THIS file, so it works
+-- from any current directory. Meta-commands (\ir, \pset) are psql features; this
+-- file will not work in pgAdmin or DBeaver (open the .sql files there instead).
+-- =============================================================================
+\pset pager off
+\pset null '(null)'
+
+\echo ===== 01 Database overview =====
+\ir ../sql/01_database_overview.sql
+\echo ===== 02 Schemas =====
+\ir ../sql/02_schema_inspection.sql
+\echo ===== 03 Tables =====
+\ir ../sql/03_table_inspection.sql
+\echo ===== 04 Columns =====
+\ir ../sql/04_column_inspection.sql
+\echo ===== 05 Indexes =====
+\ir ../sql/05_index_inspection.sql
+\echo ===== 06 Other objects =====
+\ir ../sql/06_database_objects.sql
+\echo ===== 07 Estimated statistics =====
+\ir ../sql/07_data_statistics.sql
+
+-- 08 scans tables (exact counts). It is opt-in: remove the leading "--" to enable.
+-- \echo ===== 08 Exact counts (reads tables) =====
+-- \ir ../sql/08_exact_counts.sql

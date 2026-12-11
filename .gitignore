@@ -1,0 +1,51 @@
+# =============================================================================
+# pgscout - .gitignore
+# =============================================================================
+
+# --- Generated output: never commit ------------------------------------------
+# Every run writes a timestamped folder here: the raw TXT inspection output and
+# the derived Markdown/HTML reports. It holds real schema names, sizes and
+# statistics from a live server and it is fully regenerable, so it stays local.
+reports/
+_report_tests_*/
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Connection material: never commit secrets -------------------------------
+.env
+.env.*
+*.pgpass
+pgpass.conf
+pg_service.conf
+
+# --- Editors and IDEs --------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Operating systems -------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Local scratch -----------------------------------------------------------
+*.bak
+*.orig
+*.tmp
+*.log
